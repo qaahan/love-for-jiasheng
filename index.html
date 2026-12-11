@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfbed">
+<title>写给赵家声的一封信</title>
+<style>
+:root{
+  --paper:#fbfbed; --paper2:#f6f5e5; --ink:#477c68; --ink2:#315f50;
+  --muted:#81998b; --line:rgba(71,124,104,.22); --white:rgba(255,255,246,.78);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+  letter-spacing:.045em;line-height:1.9;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+  background-image:radial-gradient(#a8b99b .7px,transparent .7px);
+  background-size:17px 17px;
+}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(1080px, calc(100% - 40px));margin:auto}
+.topline{height:1px;background:var(--line);width:min(1080px,calc(100% - 40px));margin:26px auto 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;color:var(--muted);font-size:13px;letter-spacing:.12em}
+nav .mark{font-size:17px;color:var(--ink);letter-spacing:.16em}
+.hero{min-height:83vh;display:grid;place-items:center;text-align:center;padding:75px 0 90px;position:relative}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid var(--line);border-radius:50%;z-index:-1}
+.eyebrow{font-size:12px;letter-spacing:.35em;color:var(--muted);margin-bottom:26px}
+h1,h2,p{margin-top:0}
+.hero h1{font-weight:400;font-size:clamp(30px,5vw,54px);letter-spacing:.13em;line-height:1.55;margin:0 0 18px}
+.hero .sub{font-size:15px;letter-spacing:.2em;color:var(--muted)}
+.scroll{margin-top:52px;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.22em;cursor:pointer}
+.scroll span{display:block;font-size:24px;line-height:1.5;animation:down 1.7s infinite}
+@keyframes down{50%{transform:translateY(7px);opacity:.5}}
+.section{padding:76px 0}
+.section-head{text-align:center;margin-bottom:38px}
+.kicker{font-size:11px;letter-spacing:.35em;color:#9aa995}
+.section h2{font-size:clamp(23px,3vw,32px);font-weight:400;letter-spacing:.15em;margin:7px 0 10px}
+.section-head p{font-size:13px;color:var(--muted);letter-spacing:.12em}
+.gallery{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}
+.photo-main{height:530px}
+.photo-stack{display:grid;gap:22px}
+.photo-small{height:250px}
+.photo-frame{margin:0;position:relative;padding:10px 10px 35px;background:#fffef5;box-shadow:0 9px 30px rgba(66,93,73,.10);transform:rotate(-1deg)}
+.photo-frame:nth-child(2){transform:rotate(1.2deg)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
+.photo-frame figcaption{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.16em;color:#76917f}
+.poem-section{background:var(--paper2);padding:95px 0}
+.poem{width:min(620px,calc(100% - 44px));margin:auto;font-size:clamp(16px,2vw,19px);line-height:2.15;white-space:pre-line;letter-spacing:.08em;color:#477c68}
+.poem .salute{font-size:13px;letter-spacing:.24em;color:#91a28f;margin-bottom:30px}
+.poem .sign{margin-top:36px;font-size:13px;color:#91a28f;letter-spacing:.18em}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.memory{border-top:1px solid var(--line);padding:20px 12px 12px;text-align:center}
+.memory .num{font-family:Georgia,serif;font-size:30px;color:#a2b39f}
+.memory h3{font-weight:400;font-size:17px;letter-spacing:.13em;margin:6px 0}
+.memory p{font-size:13px;color:var(--muted);margin:0}
+.question{padding:95px 0 110px;text-align:center;background:#f6f5e9}
+.question .small{font-size:12px;letter-spacing:.3em;color:#9aa995}
+.question h2{font-size:clamp(25px,4vw,38px);font-weight:400;line-height:1.7;letter-spacing:.13em;margin:20px auto 12px;max-width:760px;padding:0 16px}
+.question .desc{font-size:14px;color:var(--muted);margin-bottom:32px}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fffef5;padding:11px 30px;letter-spacing:.16em;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--ink2);transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--ink)}
+#answer{min-height:38px;margin-top:25px;color:var(--ink2);font-size:17px;letter-spacing:.12em}
+footer{text-align:center;padding:28px 15px 40px;color:#9aa995;font-size:11px;letter-spacing:.2em}
+.floating{position:fixed;bottom:22px;right:22px;border:1px solid var(--line);background:rgba(251,251,237,.9);color:var(--ink);padding:9px 13px;border-radius:30px;font-size:12px;cursor:pointer;z-index:5}
+#surprise{display:none;position:fixed;inset:0;background:rgba(34,60,48,.42);z-index:20;place-items:center;padding:22px}
+#surprise.show{display:grid}
+.note{max-width:480px;background:var(--paper);padding:42px 34px;text-align:center;box-shadow:0 20px 70px #243c2f33}
+.note h3{font-weight:400;letter-spacing:.15em;font-size:22px}
+.note p{line-height:2;color:var(--ink);font-size:15px}
+.note button{margin-top:12px}
+@media(max-width:700px){
+ .wrap{width:min(100% - 30px,560px)}
+ nav{font-size:11px}
+ .hero{min-height:72vh;padding:65px 0}
+ .hero h1{font-size:31px}
+ .gallery{grid-template-columns:1fr;gap:14px}
+ .photo-main{height:420px}
+ .photo-stack{grid-template-columns:1fr 1fr;gap:12px}
+ .photo-small{height:190px}
+ .photo-frame{padding:7px 7px 29px}
+ .photo-frame figcaption{font-size:10px}
+ .section{padding:58px 0}
+ .poem-section{padding:68px 0}
+ .poem{font-size:16px;line-height:2.05}
+ .memory-grid{grid-template-columns:1fr;gap:8px}
+ .memory{padding:14px 8px}
+ .question{padding:72px 0 82px}
+ .floating{bottom:12px;right:12px}
+}
+
+:root{--glow:#b8cfae;--blush:#e8b7a8;--lavender:#c9c0df}
+body{
+ background:radial-gradient(ellipse at 12% 12%,rgba(226,205,220,.55),transparent 34%),
+ radial-gradient(ellipse at 88% 30%,rgba(196,215,190,.56),transparent 36%),
+ radial-gradient(ellipse at 48% 86%,rgba(235,219,178,.38),transparent 42%),
+ linear-gradient(145deg,#fffef3 0%,#f7f5e7 48%,#f4f4e8 100%);background-attachment:fixed}
+body:before{opacity:.32;background-image:radial-gradient(rgba(106,145,117,.48) .8px,transparent .8px),radial-gradient(rgba(214,170,162,.34) .7px,transparent .7px);background-size:31px 31px,47px 47px;background-position:0 0,13px 17px}
+#ambient-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.82}
+body>*:not(#ambient-canvas):not(.music-toggle):not(#music-audio){position:relative;z-index:1}
+.hero:after{width:min(70vw,520px);height:min(70vw,520px);border:1px solid rgba(129,165,133,.24);box-shadow:0 0 90px rgba(180,202,169,.18),inset 0 0 80px rgba(223,203,222,.12);animation:haloBreath 7s ease-in-out infinite}
+@keyframes haloBreath{50%{transform:scale(1.06);opacity:.56}}
+.hero h1{text-shadow:0 5px 24px rgba(119,151,122,.16);animation:heroFloat 5s ease-in-out infinite}
+@keyframes heroFloat{50%{transform:translateY(-7px)}}
+.photo-frame{box-shadow:0 14px 35px rgba(66,93,73,.13),0 0 0 1px rgba(255,255,255,.7);transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s;overflow:hidden}
+.photo-frame:hover{transform:translateY(-9px) rotate(0deg) scale(1.015);box-shadow:0 24px 48px rgba(66,93,73,.2)}
+.photo-frame img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s}
+.photo-frame:hover img{transform:scale(1.045);filter:saturate(1.02)}
+.poem-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 10% 15%,rgba(226,205,220,.4),transparent 34%),radial-gradient(ellipse at 90% 85%,rgba(188,211,181,.45),transparent 38%),linear-gradient(135deg,#f8f6e8,#f2f4e7)}
+.poem-section:before,.poem-section:after{content:"✦";position:absolute;color:rgba(130,164,132,.28);font-size:68px;animation:slowDrift 9s ease-in-out infinite;pointer-events:none}
+.poem-section:before{top:9%;left:8%}.poem-section:after{content:"❀";right:9%;bottom:9%;font-size:54px;animation-delay:-4s}
+@keyframes slowDrift{50%{transform:translate3d(10px,-18px,0) rotate(18deg);opacity:.45}}
+.poem{position:relative;z-index:1}.poem .poem-line{display:block;min-height:1.15em}
+.poem .char{display:inline-block;opacity:0;transform:translate3d(0,12px,0) rotateX(-35deg);filter:blur(5px)}
+.poem .char.show{animation:waterIn .72s cubic-bezier(.16,.84,.28,1) forwards}
+@keyframes waterIn{0%{opacity:0;transform:translate3d(0,13px,0) rotateX(-35deg);filter:blur(5px)}65%{opacity:1;transform:translate3d(0,-3px,0) rotateX(4deg);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+.reveal-up{opacity:0;transform:translateY(45px) scale(.97);filter:blur(5px)}
+.reveal-up.in-view{animation:floatReveal .95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes floatReveal{0%{opacity:0;transform:translateY(45px) scale(.97);filter:blur(5px)}72%{opacity:1;transform:translateY(-7px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.memory{transition:transform .55s,background .55s;position:relative}.memory:hover{transform:translateY(-8px);background:rgba(255,255,255,.38)}
+.question{position:relative;overflow:hidden;background:radial-gradient(circle at 18% 20%,rgba(222,201,221,.5),transparent 32%),radial-gradient(circle at 82% 72%,rgba(192,215,184,.55),transparent 36%),linear-gradient(135deg,#f7f5e8,#eff3e8)}
+.question:before{content:"✧     ✦       ✧";position:absolute;top:18%;left:5%;font-size:25px;letter-spacing:2em;color:rgba(116,155,121,.35);animation:slowDrift 8s infinite}
+.question:after{content:"♡";position:absolute;right:9%;bottom:12%;font-size:70px;color:rgba(205,160,163,.18);animation:heartPulse 3.2s infinite}
+@keyframes heartPulse{50%{transform:scale(1.16);opacity:.55}}
+.music-toggle{position:fixed;right:20px;top:18px;z-index:1200;pointer-events:auto;border:1px solid rgba(71,124,104,.28);background:rgba(255,254,243,.84);backdrop-filter:blur(12px);color:var(--ink);border-radius:999px;padding:9px 15px;font-size:12px;letter-spacing:.12em;cursor:pointer;box-shadow:0 6px 22px rgba(71,124,104,.12)}
+.music-toggle.playing{background:rgba(71,124,104,.9);color:#fffef5}
+#answer{animation:answerPop .65s cubic-bezier(.2,.9,.25,1)}
+@keyframes answerPop{0%{opacity:0;transform:translateY(18px) scale(.96)}70%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+#surprise .note{animation:noteBounce .7s cubic-bezier(.16,1,.3,1)}
+@keyframes noteBounce{0%{transform:translateY(70px) scale(.88);opacity:0}75%{transform:translateY(-8px) scale(1.02);opacity:1}100%{transform:none;opacity:1}}
+@media(max-width:700px){.music-toggle{top:10px;right:10px;padding:8px 11px;font-size:11px}.photo-frame:hover{transform:none}.poem-section:before{left:2%;font-size:42px}.poem-section:after{right:3%;font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+.poem .poem-line{display:block;min-height:1.15em}
+.poem .char{display:inline-block;opacity:0;transform:translate3d(0,13px,0) rotateX(-30deg);filter:blur(5px)}
+.poem .char.show{animation:waterIn .72s cubic-bezier(.16,.84,.28,1) forwards}
+@keyframes waterIn{0%{opacity:0;transform:translate3d(0,13px,0) rotateX(-30deg);filter:blur(5px)}65%{opacity:1;transform:translate3d(0,-3px,0) rotateX(4deg);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+
+
+/* Full-screen love constellation */
+#ambient-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;opacity:1}
+body>*:not(#ambient-canvas){position:relative;z-index:1}
+.music-toggle,.floating{z-index:1200;pointer-events:auto}
+#surprise{display:none;position:fixed;inset:0;z-index:1000;background:rgba(34,48,57,.48);backdrop-filter:blur(9px);place-items:center;padding:22px;overflow-y:auto}
+#surprise.show{display:grid}
+#surprise .note{position:relative;z-index:1001;width:min(480px,100%);max-height:calc(100dvh - 44px);overflow-y:auto;border:1px solid rgba(255,255,255,.85);border-radius:22px;background:radial-gradient(circle at 15% 10%,rgba(255,219,230,.88),transparent 42%),radial-gradient(circle at 90% 90%,rgba(211,232,255,.88),transparent 44%),#fffdf3;padding:clamp(28px,6vw,46px) clamp(22px,6vw,38px);text-align:center;box-shadow:0 25px 90px rgba(26,43,57,.28);animation:noteBounce .8s cubic-bezier(.16,1,.3,1)}
+.poem .poem-line{display:block;min-height:1.15em}
+.poem .char{display:inline-block;opacity:0;transform:translate3d(0,15px,0) rotateX(-28deg);filter:blur(6px)}
+.poem .char.show{animation:waterIn 1.05s cubic-bezier(.16,.84,.28,1) forwards}
+@keyframes waterIn{0%{opacity:0;transform:translate3d(0,16px,0) rotateX(-28deg);filter:blur(6px)}55%{opacity:.9;transform:translate3d(0,-3px,0) rotateX(3deg);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+@keyframes noteBounce{0%{transform:translateY(65px) scale(.88);opacity:0}72%{transform:translateY(-7px) scale(1.015);opacity:1}100%{transform:none;opacity:1}}
+.hero,.section,.poem-section,.question,footer{position:relative;isolation:isolate}
+.hero:before,.section-head:before,.question:before{content:"✧  ♡  ✦";position:absolute;pointer-events:none;z-index:-1;color:rgba(198,132,160,.42);font-size:clamp(22px,4vw,42px);letter-spacing:.6em;animation:ornamentDrift 8s ease-in-out infinite}
+.hero:before{top:15%;left:4%}.section-head:before{top:-22px;right:8%;font-size:27px}.question:before{top:8%;left:7%;font-size:30px}
+@keyframes ornamentDrift{50%{transform:translate3d(14px,-17px,0) rotate(12deg);opacity:.6}}
+@media(max-width:700px){#ambient-canvas{opacity:.94}.hero:before{top:8%;left:2%}.section-head:before{right:2%}#surprise{padding:14px}#surprise .note{max-height:calc(100dvh - 28px)}}
+@media(prefers-reduced-motion:reduce){#ambient-canvas{opacity:.35}.poem .char{opacity:1!important;transform:none!important;filter:none!important}.poem .char.show{animation:none!important}}
+
+
+/* 最终告白章节：进入这一幕时，星星与爱心明显变密 */
+body.finale-active .question{
+ background:
+  radial-gradient(circle at 12% 18%,rgba(255,190,216,.62),transparent 28%),
+  radial-gradient(circle at 88% 22%,rgba(202,190,255,.58),transparent 30%),
+  radial-gradient(circle at 52% 92%,rgba(255,224,174,.62),transparent 36%),
+  linear-gradient(135deg,#fff0f5 0%,#f1edff 48%,#fff4e8 100%);
+ box-shadow:inset 0 0 100px rgba(255,255,255,.4);
+}
+body.finale-active .question:before{
+ content:"♡  ✦  ✧  ♥  ✧  ✦  ♡";
+ top:7%;left:0;width:100%;text-align:center;letter-spacing:.8em;
+ color:rgba(207,111,159,.68);font-size:clamp(22px,4vw,40px);
+ animation:finaleSparkle 3s ease-in-out infinite;
+}
+body.finale-active .question:after{
+ content:"♡     ✧     ♥";right:0;bottom:8%;width:100%;text-align:center;
+ color:rgba(174,137,213,.52);font-size:clamp(36px,7vw,72px);
+ letter-spacing:.7em;animation:finaleSparkle 2.5s ease-in-out infinite reverse;
+}
+@keyframes finaleSparkle{0%,100%{transform:translateY(0) scale(.96);opacity:.55}50%{transform:translateY(-12px) scale(1.06);opacity:1}}
+body.finale-active .question h2{text-shadow:0 0 24px rgba(220,143,183,.34)}
+body.love-celebration .question{
+ background:
+  radial-gradient(circle at 15% 20%,rgba(255,165,204,.76),transparent 30%),
+  radial-gradient(circle at 85% 25%,rgba(186,169,255,.72),transparent 32%),
+  radial-gradient(circle at 50% 90%,rgba(255,215,160,.72),transparent 38%),
+  linear-gradient(135deg,#ffe5f0,#eee7ff 52%,#fff0dc);
+}
+#love-burst-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:950}
+.love-burst-particle{
+ position:absolute;left:50%;top:55%;opacity:0;will-change:transform,opacity;
+ color:var(--particle-color,#e58ab5);font-family:Georgia,serif;
+ text-shadow:0 0 12px currentColor,0 0 28px rgba(255,255,255,.9);
+ animation:loveBurstFly var(--duration,2.3s) cubic-bezier(.12,.72,.2,1) forwards;
+}
+@keyframes loveBurstFly{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0deg)}
+ 9%{opacity:1}
+ 72%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--scale,1.2)) rotate(var(--spin,180deg))}
+}
+body.love-celebration #answer{font-size:clamp(17px,2.5vw,22px);color:#a64f7a;text-shadow:0 0 18px rgba(255,255,255,.9);animation:answerGlow 1.6s ease-in-out infinite alternate}
+@keyframes answerGlow{to{transform:scale(1.035);text-shadow:0 0 26px rgba(226,125,173,.65)}}
+@media(prefers-reduced-motion:reduce){
+ .love-burst-particle{animation-duration:.01ms!important}
+ body.finale-active .question:before,body.finale-active .question:after{animation:none}
+}
+
+</style>
+</head>
+<body>
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<audio id="music-audio" preload="metadata" loop playsinline></audio>
+  <source src="https://raw.githubusercontent.com/qzydustin/love-letter-website/main/bgm.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" id="music-toggle" type="button">♫ 播放音乐</button>
+
+<div class="topline"></div>
+<div class="wrap">
+  <nav><span class="mark">一封慢慢写的信</span><span>TO SOMEONE SPECIAL · ♡</span></nav>
+</div>
+
+<header class="hero wrap">
+  <div>
+    <div class="eyebrow">给特别的你 · 一份小小心意</div>
+    <h1>亲爱的赵家声</h1>
+    <div class="sub">有些话，想认认真真地说给你听。</div>
+    <button class="scroll" onclick="document.querySelector('#our-days').scrollIntoView({behavior:'smooth'})">
+      慢慢往下看 <span>⌄</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="section wrap" id="our-days">
+  <div class="section-head">
+    <div class="kicker">01 — OUR LITTLE MOMENTS</div>
+    <h2>关于我们</h2>
+    <p>那些看起来平常的瞬间，因为有你而值得珍藏。</p>
+  </div>
+  <div class="gallery">
+    <figure class="photo-frame photo-main">
+      <img src="assets/first-meet.webp" alt="我们的合照一">
+      <figcaption>和你在一起的日常</figcaption>
+    </figure>
+    <div class="photo-stack">
+      <figure class="photo-frame photo-small">
+        <img src="assets/little-moment.webp" alt="我们的合照二">
+        <figcaption>想起你时</figcaption>
+      </figure>
+      <figure class="photo-frame photo-small">
+        <img src="assets/together.webp" alt="我们的合照三">
+        <figcaption>靠近一点点</figcaption>
+      </figure>
+      <figure class="photo-frame photo-small">
+        <img src="assets/sunset.webp" alt="我们的合照四">
+        <figcaption>一起看过的晚霞</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="poem-section">
+  <div class="poem">
+    <div class="salute">亲爱的赵家声：</div>
+    哪天我老了，还跟你热恋一样，
+    桌前给你发消息，
+    灯盏微黄，窗外风雨干墙，
+    半天瞧出一句我想你了，
+    内心的原野，
+    时而流星追月，时而万马奔腾。
+
+    有时有月亮，
+    我就做一个九曲十八弯的梦，
+    每个转角都与你有关，
+    你对我笑了一下，
+    醒来我就发上一天呆。
+
+    现在我在长满星星的夜里，
+    阶前红豆坠满枝，
+    醉过知酒浓，
+    无物抵相思。
+    <div class="sign">—— 写给我很喜欢的你</div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head">
+    <div class="kicker">02 — LITTLE THINGS</div>
+    <h2>关于喜欢这件事</h2>
+    <p>喜欢不是某一个盛大的瞬间，而是很多细小的心动。</p>
+  </div>
+  <div class="memory-grid">
+    <div class="memory"><div class="num">01</div><h3>想到你</h3><p>平常的一天，也会突然变得明亮。</p></div>
+    <div class="memory"><div class="num">02</div><h3>和你说话</h3><p>再普通的话题，也想和你多聊一会儿。</p></div>
+    <div class="memory"><div class="num">03</div><h3>关于以后</h3><p>希望未来有很多个日常，都有你在身旁。</p></div>
+  </div>
+</section>
+
+<section class="question">
+  <div class="small">03 — ONE LITTLE QUESTION</div>
+  <h2>亲爱的赵家声，<br>你愿意和我一起，<br>把往后的日子慢慢写成我们的故事吗？</h2>
+  <p class="desc">不需要多么轰轰烈烈，只想和你认真地走下去。</p>
+  <div class="actions">
+    <button class="btn" onclick="sayYes()">我愿意 ♡</button>
+    <button class="btn secondary" onclick="openNote()">还有一句话</button>
+  </div>
+  <div id="answer" aria-live="polite"></div>
+</section>
+</main>
+
+<footer>愿往后的日子，仍有月亮，也仍有你。 ♡</footer>
+<button class="floating" onclick="openNote()">再读一遍这封信</button>
+
+<div id="surprise" role="dialog" aria-modal="true" aria-hidden="true" aria-label="给赵家声的小纸条">
+  <div class="note">
+    <div class="kicker">A SMALL NOTE</div>
+    <h3>亲爱的赵家声</h3>
+    <p>如果你看到这里，想再认真告诉你一次：<br>我很喜欢你。<br>谢谢你出现在我的生活里。<br>如果可以，我想和你一起，<br>把往后的平凡日子过得闪闪发光。</p>
+    <button class="btn" id="close-note" type="button">把心意收好 ♡</button>
+  </div>
+</div>
+<script>
+function sayYes(){
+  const answer=document.getElementById('answer');
+  if(document.body.classList.contains('love-celebration')) return;
+  document.body.classList.add('finale-active','love-celebration');
+  answer.textContent='那我们就一起，慢慢写下属于我们的故事。♡';
+  const layer=document.createElement('div');
+  layer.id='love-burst-layer';layer.setAttribute('aria-hidden','true');
+  document.body.appendChild(layer);
+  const symbols=['♥','♡','✦','✧','💗','❀','星','⋆'];
+  const colors=['#e879a8','#bd9be8','#f2b7a0','#d68bbd','#a9a4e8','#f0c66f'];
+  // 多波次从屏幕中央向四周绽放，手机和电脑均使用视口尺寸计算轨迹。
+  for(let i=0;i<112;i++){
+    const el=document.createElement('span');
+    const angle=Math.random()*Math.PI*2;
+    const distance=Math.min(innerWidth,innerHeight)*(.28+Math.random()*.78);
+    const dx=Math.cos(angle)*distance + (Math.random()-.5)*100;
+    const dy=Math.sin(angle)*distance + (Math.random()-.5)*100;
+    const delay=Math.random()*.72;
+    el.className='love-burst-particle';
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.setProperty('--dx',dx+'px');
+    el.style.setProperty('--dy',dy+'px');
+    el.style.setProperty('--duration',(2.0+Math.random()*1.45)+'s');
+    el.style.setProperty('--scale',(0.8+Math.random()*1.8).toFixed(2));
+    el.style.setProperty('--spin',(Math.random()*500-250)+'deg');
+    el.style.setProperty('--particle-color',colors[Math.floor(Math.random()*colors.length)]);
+    el.style.fontSize=(18+Math.random()*34)+'px';
+    el.style.animationDelay=delay+'s';
+    layer.appendChild(el);
+  }
+  // 第二波小星星从底部涌上来，形成持续几秒的庆祝尾声。
+  for(let i=0;i<38;i++){
+    const el=document.createElement('span');
+    el.className='love-burst-particle';el.textContent=['♡','✦','✧','♥'][i%4];
+    el.style.left=Math.random()*100+'%';el.style.top=(72+Math.random()*28)+'%';
+    el.style.setProperty('--dx',(Math.random()*180-90)+'px');
+    el.style.setProperty('--dy',(-innerHeight*(.45+Math.random()*.55))+'px');
+    el.style.setProperty('--duration',(2.2+Math.random()*1.2)+'s');
+    el.style.setProperty('--scale',(0.8+Math.random()*1.3).toFixed(2));
+    el.style.setProperty('--spin',(Math.random()*360-180)+'deg');
+    el.style.setProperty('--particle-color',colors[Math.floor(Math.random()*colors.length)]);
+    el.style.fontSize=(16+Math.random()*24)+'px';
+    el.style.animationDelay=(.25+Math.random()*.8)+'s';layer.appendChild(el);
+  }
+  setTimeout(()=>layer.remove(),5200);
+}
+function openNote(){
+ const modal=document.getElementById('surprise');
+ modal.classList.add('show');modal.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';document.getElementById('close-note').focus();
+}
+function closeNote(){
+ const modal=document.getElementById('surprise');
+ modal.classList.remove('show');modal.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+}
+document.getElementById('close-note').addEventListener('click',closeNote);
+document.getElementById('surprise').addEventListener('click',e=>{if(e.target.id==='surprise')closeNote()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('surprise').classList.contains('show'))closeNote()});
+const style=document.createElement('style');
+style.textContent='@keyframes rise{to{transform:translateY(-180px) rotate(25deg);opacity:0}}';
+document.head.appendChild(style);
+
+
+// 全屏动态装饰：星星、爱心、花瓣、光点与柔和流光
+(()=>{
+ const canvas=document.getElementById('ambient-canvas'),ctx=canvas.getContext('2d',{alpha:true});
+ let w=0,h=0,dpr=1,stars=[],floaters=[],last=0;
+ const glyphs=['♡','♥','✦','✧','✶','❀','✿','⋆','·'];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){
+  w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.7);
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars=Array.from({length:Math.min(190,Math.floor(w*h/4200))},()=>({x:rand(0,w),y:rand(0,h),r:rand(.5,2.1),a:rand(.2,.85),p:rand(0,7),v:rand(.7,1.8)}));
+ }
+ function spawn(){
+  floaters.push({x:rand(-10,w+10),y:h+rand(5,100),size:rand(13,29),vy:rand(.45,1.35),vx:rand(-.38,.38),sway:rand(8,32),p:rand(0,7),rot:rand(-.5,.5),spin:rand(-.012,.012),a:rand(.35,.78),g:glyphs[Math.floor(Math.random()*glyphs.length)],hue:Math.random()<.55?'pink':Math.random()<.5?'green':'blue'});
+ }
+ function ribbon(t,offset,amp,color,width){
+  ctx.beginPath();const y0=h*(.2+offset);
+  for(let x=0;x<=w+10;x+=12){const y=y0+Math.sin(x*.008+t*.00045+offset*9)*amp+Math.sin(x*.003-t*.00032)*amp*.55;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ function draw(t){
+  const dt=Math.min(40,t-(last||t));last=t;ctx.clearRect(0,0,w,h);
+  ctx.save();ctx.globalAlpha=.34;
+  ribbon(t,.12,25,'rgba(223,166,194,.42)',1.4);ribbon(t,.48,34,'rgba(151,190,176,.38)',1.6);ribbon(t,.82,22,'rgba(170,177,225,.36)',1.4);ctx.restore();
+  for(const q of stars){ctx.globalAlpha=q.a*(.45+.55*Math.sin(t*.001*q.v+q.p));ctx.fillStyle=q.r>1.5?'#fff4d9':'#a7b9db';ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fill();
+   if(q.r>1.55){ctx.strokeStyle='rgba(255,245,220,.6)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(q.x-q.r*2.2,q.y);ctx.lineTo(q.x+q.r*2.2,q.y);ctx.moveTo(q.x,q.y-q.r*2.2);ctx.lineTo(q.x,q.y+q.r*2.2);ctx.stroke()}}
+  const finale=document.body.classList.contains('finale-active');
+  const maxFloaters=Math.min(finale?210:95,Math.floor(w*h/(finale?4300:9500)));
+  if(floaters.length<maxFloaters&&Math.random()<(finale?.72:.34))spawn();
+  for(let i=floaters.length-1;i>=0;i--){const f=floaters[i];f.y-=f.vy*(dt/16);f.x+=f.vx+Math.sin(t*.001+f.p)*.35;f.rot+=f.spin*(dt/16);
+   ctx.save();ctx.translate(f.x+Math.sin(t*.0015+f.p)*f.sway,f.y);ctx.rotate(f.rot);ctx.globalAlpha=f.a*Math.max(0,Math.min(1,(h+40-f.y)/100));
+   ctx.fillStyle=f.hue==='pink'?'#d58fae':f.hue==='blue'?'#a5a9d8':'#91b7a0';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.font=`${f.size}px Georgia,serif`;ctx.fillText(f.g,0,0);ctx.restore();
+   if(f.y<-45)floaters.splice(i,1)}
+  ctx.globalAlpha=1;requestAnimationFrame(draw);
+ }
+ resize();addEventListener('resize',resize,{passive:true});requestAnimationFrame(draw);
+})();
+// 诗句逐字像水流一样显现，其他内容滚动进入时轻轻跃起
+(()=>{
+ const poem=document.querySelector('.poem');
+ if(poem){
+   const nodes=[...poem.childNodes];let out='';
+   nodes.forEach(n=>{
+     if(n.nodeType===Node.TEXT_NODE){
+       n.textContent.split('\n').forEach(line=>{
+         if(line.trim())out+='<span class="poem-line">'+[...line].map(ch=>'<span class="char">'+(ch===' '?'&nbsp;':ch)+'</span>').join('')+'</span>';
+         else out+='<span class="poem-line">&nbsp;</span>';
+       });
+     }else if(n.nodeType===Node.ELEMENT_NODE)out+=n.outerHTML;
+   });
+   poem.innerHTML=out;
+   const chars=[...poem.querySelectorAll('.char')];
+   const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chars.forEach((ch,i)=>setTimeout(()=>ch.classList.add('show'),i*105));obs.disconnect()}},{threshold:.12});
+   obs.observe(poem);
+ }
+ const els=document.querySelectorAll('.section-head,.gallery,.memory,.question .small,.question h2,.question .desc,.actions,.hero .eyebrow,.hero h1,.hero .sub');
+ els.forEach(e=>e.classList.add('reveal-up'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.12});
+ els.forEach(e=>io.observe(e));
+})();
+
+
+// 进入最后的告白章节时，自动切换到更浓密的星河氛围
+(()=>{
+ const finale=document.querySelector('.question');
+ if(!finale)return;
+ const watcher=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   document.body.classList.toggle('finale-active',entry.isIntersecting);
+  });
+ },{threshold:.22});
+ watcher.observe(finale);
+})();
+
+// 背景音乐：明确处理加载失败、播放拒绝和暂停状态
+(()=>{
+ const a=document.getElementById('music-audio'),b=document.getElementById('music-toggle');
+ const source='https://raw.githubusercontent.com/qzydustin/love-letter-website/main/bgm.mp3';
+ a.src=source;
+ a.loop=true;
+ function state(label,playing=false){b.textContent=label;b.classList.toggle('playing',playing)}
+ a.addEventListener('playing',()=>state('♫ 正在播放',true));
+ a.addEventListener('pause',()=>state('♫ 播放音乐',false));
+ a.addEventListener('error',()=>state('♫ 音乐加载失败',false));
+ async function toggle(){
+  if(!a.paused){a.pause();return}
+  state('♫ 正在加载…',false);
+  try{
+   if(a.networkState===HTMLMediaElement.NETWORK_NO_SOURCE){a.src=source;a.load()}
+   await a.play();
+  }catch(err){
+   console.warn('背景音乐播放失败：',err);
+   state('♫ 点击重试',false);
+  }
+ }
+ b.addEventListener('click',toggle);
+})();
+
+</script>
+</body>
+</html>
